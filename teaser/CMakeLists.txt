@@ -4,7 +4,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 include(FetchContent)
 
 FetchContent_Declare(pmc
-    GIT_REPOSITORY https://github.com/jingnanshi/pmc.git
+    GIT_REPOSITORY https://github.com/adminbloom/pmc.git
 )
 if (NOT pmc_POPULATED)
   FetchContent_Populate(pmc)
