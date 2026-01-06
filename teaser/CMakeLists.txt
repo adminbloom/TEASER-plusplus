@@ -58,6 +58,10 @@ target_link_libraries(teaser_registration
         PUBLIC Eigen3::Eigen
         PRIVATE pmc ${TEASERPP_BLAS_LAPACK_LIBS}
 )
+# Add /bigobj flag for MSVC to handle large object files
+if(MSVC)
+    target_compile_options(teaser_registration PRIVATE /bigobj)
+endif()
 target_include_directories(teaser_registration
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
