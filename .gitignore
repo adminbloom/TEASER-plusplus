@@ -1,6 +1,8 @@
 /bazel-*
 BROWSE
 /build*
+# Allow access to PMC source for Windows compatibility fixes
+!/build/_deps/pmc-src/
 *.bzlc
 .cache
 .classpath
