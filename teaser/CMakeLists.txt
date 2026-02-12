@@ -3,16 +3,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(FetchContent)
 
-FetchContent_Declare(pmc
-    GIT_REPOSITORY https://github.com/adminbloom/pmc.git
-    GIT_TAG master
-)
-if (NOT pmc_POPULATED)
-  FetchContent_Populate(pmc)
-  set(PMC_BUILD_SHARED OFF CACHE INTERNAL "")
-  add_subdirectory(${pmc_SOURCE_DIR} ${pmc_BINARY_DIR} EXCLUDE_FROM_ALL)
-endif()
-
 FetchContent_Declare(tinyply
     GIT_REPOSITORY https://github.com/ddiakopoulos/tinyply.git
     BUILD_COMMAND ""
@@ -57,7 +47,7 @@ add_library(teaser_registration
 
 target_link_libraries(teaser_registration
         PUBLIC Eigen3::Eigen
-        PRIVATE pmc ${TEASERPP_BLAS_LAPACK_LIBS}
+        PRIVATE ${TEASERPP_BLAS_LAPACK_LIBS}
 )
 
 # Add /bigobj flag for MSVC to handle large object files

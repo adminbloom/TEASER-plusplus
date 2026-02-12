@@ -21,8 +21,7 @@ set(TEST_LINK_LIBRARIES
         gmock
         teaser_io
         teaser_registration
-        test_tools
-        pmc)
+        test_tools)
 
 # Add feature tests if TEASER_FPFH is enabled
 if (BUILD_TEASER_FPFH)
